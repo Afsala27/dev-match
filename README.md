@@ -1,6 +1,6 @@
 # DevMatch
 
-DevMatch is a graph-powered developer job matching application built for the Wexa AI CognoDB take-home assignment. It models developers, skills, companies, projects, and jobs as a connected graph, then uses Cypher traversals to recommend jobs based on shared skills and meaningful prior project relationships.
+DevMatch is a graph-powered developer job matching application built for the Wexa AI CognoDB assignment. It models developers, skills, companies, projects, and jobs as a connected graph, then uses Cypher traversals to recommend jobs based on shared skills and meaningful prior project relationships.
 
 The application includes:
 
@@ -9,12 +9,6 @@ The application includes:
 - Seed script with realistic developer, project, company, skill, and job data
 - Parameterized Cypher queries for profile lookup, job listing, and graph-based recommendations
 - Unit tests for controllers and service-layer database mapping
-
-## Assignment Context
-
-The attached assignment asks for a small complete application backed by CognoDB, a managed graph database that speaks openCypher over Bolt and works with Neo4j drivers. The README must explain the use case, justify the graph database choice, document the data model, explain the main queries, and provide setup/run instructions.
-
-This repository implements that requirement as a developer-to-job matching tool.
 
 ## Use Case
 
@@ -341,15 +335,8 @@ COGNODB_PASSWORD=<your-cognodb-password>
 PORT=3000
 ```
 
-The repository includes `.env.example`. Do not commit real CognoDB credentials.
+The repository includes `.env.example`.
 
-The frontend currently calls:
-
-```ts
-const API_BASE_URL = "http://localhost:3000/api";
-```
-
-If the backend is deployed elsewhere, update `frontend/src/api.ts` or replace it with an environment-based Vite variable before deployment.
 
 ## CognoDB Setup
 
@@ -470,41 +457,11 @@ If the database is unreachable, it returns:
 }
 ```
 
-## Screenshots
+## Live Demo
 
-Add screenshots after running the app locally or deploying it.
+Frontend:
+https://dev-match-frontend.onrender.com
 
-Recommended screenshots:
+Backend:
+https://dev-match-api-hjtq.onrender.com
 
-- Home screen with developer selection and available jobs
-- Developer profile screen with skills and projects
-- Recommended jobs screen with match scores and relevant experience
-- Loading or empty state if you want to show UX completeness
-
-```text
-docs/screenshots/home.png
-docs/screenshots/developer-profile.png
-docs/screenshots/recommendations.png
-```
-
-## Hosted Demo And Screen Recording
-
-The assignment requires a hosted application demo link and a short screen recording.
-
-Add these before submission:
-
-```text
-Hosted demo: <your deployed app URL>
-Screen recording: <your screen recording URL>
-GitHub repository: <your GitHub repository URL>
-```
-
-## Submission Notes
-
-Submit the repository URL, hosted demo link, and screen recording to `hr@wexa.ai` with the subject:
-
-```text
-CognoDB Assignment 2 - <Your Name>
-```
-
-Keep the CognoDB instance running until the review is complete.
