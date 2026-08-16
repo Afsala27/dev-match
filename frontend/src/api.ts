@@ -1,64 +1,5 @@
-const API_BASE_URL = "http://localhost:3000/api";
-
-export interface Developer {
-  id: string;
-  name: string;
-  email: string;
-  experienceYears: number;
-}
-
-interface DevelopersResponse {
-  data: Developer[];
-}
-
-export async function getDevelopers(): Promise<Developer[]> {
-  const response = await fetch(`${API_BASE_URL}/developers`);
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch developers");
-  }
-
-  const result: DevelopersResponse = await response.json();
-
-  return result.data;
-}
-
-export interface Recommendation {
-  id: string;
-  title: string;
-  description: string;
-  location: string;
-  employmentType: string;
-  matchingSkills: string[];
-  matchingSkillCount: number;
-  totalRequiredSkills: number;
-  matchScore: number;
-  connections: {
-    project: string;
-    company: string;
-  }[];
-}
-
-interface RecommendationsResponse {
-  data: Recommendation[];
-}
-
-export async function getDeveloperRecommendations(
-  developerId: string
-): Promise<Recommendation[]> {
-  const response = await fetch(
-    `${API_BASE_URL}/developers/${developerId}/recommendations`
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch recommendations");
-  }
-
-  const result: RecommendationsResponse =
-    await response.json();
-
-  return result.data;
-}
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
 
 export interface Skill {
   id: string;
@@ -82,25 +23,32 @@ export interface Developer {
   projects?: Project[];
 }
 
+interface DevelopersResponse {
+  data: Developer[];
+}
+
 interface DeveloperResponse {
   data: Developer;
 }
 
-export async function getDeveloperById(
-  developerId: string
-): Promise<Developer> {
-  const response = await fetch(
-    `${API_BASE_URL}/developers/${developerId}`
-  );
+export interface Recommendation {
+  id: string;
+  title: string;
+  description: string;
+  location: string;
+  employmentType: string;
+  matchingSkills: string[];
+  matchingSkillCount: number;
+  totalRequiredSkills: number;
+  matchScore: number;
+  connections: {
+    project: string;
+    company: string;
+  }[];
+}
 
-  if (!response.ok) {
-    throw new Error("Failed to fetch developer");
-  }
-
-  const result: DeveloperResponse =
-    await response.json();
-
-  return result.data;
+interface RecommendationsResponse {
+  data: Recommendation[];
 }
 
 export interface Job {
@@ -116,6 +64,51 @@ export interface Job {
 
 interface JobsResponse {
   data: Job[];
+}
+
+export async function getDevelopers(): Promise<Developer[]> {
+  const response = await fetch(`${API_BASE_URL}/developers`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch developers");
+  }
+
+  const result: DevelopersResponse = await response.json();
+
+  return result.data;
+}
+
+export async function getDeveloperById(
+  developerId: string
+): Promise<Developer> {
+  const response = await fetch(
+    `${API_BASE_URL}/developers/${developerId}`
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch developer");
+  }
+
+  const result: DeveloperResponse = await response.json();
+
+  return result.data;
+}
+
+export async function getDeveloperRecommendations(
+  developerId: string
+): Promise<Recommendation[]> {
+  const response = await fetch(
+    `${API_BASE_URL}/developers/${developerId}/recommendations`
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch recommendations");
+  }
+
+  const result: RecommendationsResponse =
+    await response.json();
+
+  return result.data;
 }
 
 export async function getJobs(): Promise<Job[]> {
